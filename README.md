@@ -1,33 +1,31 @@
-# 🌍 Sistema de Gestión "Viajes Aventura" (TI3021 - ES4)
+# Sistema de Gestión Viajes Aventura
 
-Sistema desarrollado en Python aplicando Programación Orientada a Objetos Segura, persistencia en base de datos relacional y autenticación con hashing criptográfico.
+Proyecto de la asignatura Programación Orientada a Objeto Seguro en Python, con base de datos relacional y autenticación segura.
 
-* **Asignatura:** Programación Orientada a Objeto Seguro (TI3021) — INACAP Sede Santiago Sur
-* **Fecha de Entrega Oficial:** **13 de diciembre** (hasta las 23:00 hrs vía plataforma AAI)
-* **Equipo:** Sergio Cáceres (Líder / Seguridad y BD) y Vicente Parráguez (Procesos y Lógica de Negocio)
+- Asignatura: Programación Orientada a Objeto Seguro - TI3021
+- Fecha de entrega: 13 de diciembre hasta las 23:00 hrs en plataforma AAI
+- Integrantes: Sergio Cáceres y Vicente Parráguez
 
----
+## Procesos del Sistema
 
-## ⚙️ Procesos del Sistema
+- Gestión de destinos: crear, editar, listar y desactivar destinos turísticos verificando que no tengan reservas activas.
+- Gestión de paquetes turísticos: armar paquetes con dos o más destinos, asignar fechas, cupos y calcular el costo total.
+- Registro y acceso: creación de cuentas e inicio de sesión validando datos de entrada y encriptando contraseñas con bcrypt o argon2-cffi.
+- Reservas: compra de paquetes disponibles con descuento automático de cupos en la base de datos y consulta de historial por cliente.
 
-1. **Gestión de Destinos (Admin):** Registro, edición, listado y desactivación de destinos turísticos (validando que no existan reservas activas asociadas).
-2. **Gestión de Paquetes Turísticos (Admin):** Creación de paquetes combinando dos o más destinos, definiendo fechas, cupos y cálculo dinámico del costo total.
-3. **Registro y Autenticación Segura:** Creación de cuenta y login de usuarios con validación estricta de entradas y contraseñas encriptadas (`bcrypt` / `argon2-cffi` con salt).
-4. **Reserva de Paquetes (Cliente):** Selección de paquetes disponibles, registro de reserva y descuento atómico de cupos mediante transacciones SQL (`COMMIT` / `ROLLBACK`), más consulta de historial.
+## Modo de Trabajo
 
----
+El desarrollo se organiza por sprints semanales con revisión cruzada del código antes de integrar cambios, asegurando que ambos integrantes dominen todo el sistema para la defensa.
 
-## 🤝 Modo de Trabajo y Flujo de Ramas (Git)
+## Ramas en Git
 
-Trabajamos con metodología ágil dividida en sprints semanales y revisión cruzada (*code review*) antes de cada integración para asegurar que ambos integrantes dominen la totalidad del código.
+- main: versión estable y lista para la entrega final.
+- develop: rama de integración donde se unen los módulos terminados.
+- feature/seguridad-bd: conexión a base de datos, autenticación y reservas, a cargo de Sergio.
+- feature/destinos-paquetes: clases del negocio, destinos y paquetes turísticos, a cargo de Vicente.
 
-### Estructura de Branches
-* `main` — Código estable, probado y listo para la entrega final.
-* `develop` — Rama principal de integración continua de los módulos terminados.
-* `feature/seguridad-bd` — Conexión a BD (`DatabaseManager`), consultas parametrizadas, autenticación y módulo de reservas *(Sergio)*.
-* `feature/destinos-paquetes` — Clases POO del dominio, CRUD de destinos y lógica de paquetes turísticos *(Vicente)*.
+## Reglas del Repositorio
 
-### Reglas Rápidas
-1. **Nunca** hacer `push` directo a `main`.
-2. Todo desarrollo nuevo parte desde `develop` hacia la rama `feature/...` correspondiente.
-3. Antes de fusionar (`merge`) a `develop`, se realiza revisión de seguridad (sin credenciales expuestas y 100% consultas parametrizadas).
+- No subir cambios directamente a main.
+- Crear y trabajar cada avance desde develop hacia la rama feature correspondiente.
+- Revisar que no queden contraseñas expuestas y que todas las consultas SQL estén parametrizadas antes de integrar cambios.
